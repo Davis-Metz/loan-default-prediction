@@ -9,8 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
-PATH = "accepted_2007_to_2018Q4.csv"   # change to your file path
-
+PATH = r"C:\Users\Davis Metz\Downloads\loan-default-predcition\accepted_2007_to_2018Q4.csv.gz"
 # 1. Load only the columns we need
 cols = ["loan_status", "issue_d", "loan_amnt", "term", "int_rate", "annual_inc",
         "dti", "revol_util", "open_acc", "funded_amnt", "total_pymnt"]
@@ -49,5 +48,9 @@ plt.xlabel("Approve if predicted default risk is below")
 plt.ylabel("Total profit ($M)")
 plt.legend()
 plt.title("Profit vs. approval cutoff")
+best = max(zip(cutoffs, profits), key=lambda x: x[1])
+approval = (test["Random Forest"] < best[0]).mean()
+print(f"Best cutoff: {best[0]:.2f} | profit ${best[1]:.0f}M | approval rate {approval:.0%}")
+print(f"Approve everyone: ${test['profit'].sum()/1e6:.0f}M | test loans: {len(test):,} | default rate: {test['default'].mean():.1%}")
 plt.savefig("profit_vs_cutoff.png", dpi=150)
 plt.show()
