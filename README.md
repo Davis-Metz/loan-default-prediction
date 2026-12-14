@@ -19,7 +19,7 @@ Lending Club accepted loans, 2007-2018 ([Kaggle](https://www.kaggle.com/wordsfor
 | Logistic Regression | 0.709 |
 | Random Forest | 0.708 |
 
-![Profit vs cutoff](<img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/8410b0e5-0c8d-494f-b6a6-861fac517ad8" />)
+![Profit vs cutoff](profit_vs_cutoff.png)
 
 The two models performed almost identically, so the simpler logistic regression is the better choice here: it matches the random forest and is easier to explain. Profit peaks at a cutoff of 0.20 and then declines as higher-risk loans are approved. Rejecting the riskiest 26% of applicants more than doubled profit compared with approving everyone.
 
