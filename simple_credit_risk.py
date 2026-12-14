@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
-PATH = r"C:\Users\Davis Metz\Downloads\loan-default-predcition\accepted_2007_to_2018Q4.csv.gz"
+PATH = r"accepted_2007_to_2018Q4.csv.gz" #change PATH
 # 1. Load only the columns we need
 cols = ["loan_status", "issue_d", "loan_amnt", "term", "int_rate", "annual_inc",
         "dti", "revol_util", "open_acc", "funded_amnt", "total_pymnt"]
